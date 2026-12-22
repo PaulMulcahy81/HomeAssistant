@@ -1,0 +1,425 @@
+# Loads default set of integrations. Do not remove.
+default_config:
+
+# Load frontend themes from the themes folder
+frontend:
+  themes: !include_dir_merge_named themes
+
+recorder:
+  purge_keep_days: 7
+  exclude:
+    entities:
+      - sensor.hall_solar_solargeneration
+      - sensor.hall_solar_voltage
+      - sensor.hall_grid_voltage
+      - sensor.hall_solar_power_factor
+      - sensor.hall_grid_power_factor
+
+sensor:
+  - platform: integration
+    source: sensor.immersion_power
+    name: Immersion Energy
+    unique_id: immersion_energy
+    unit_prefix: k
+    unit_time: h
+    method: left
+
+  - platform: history_stats
+    name: Heating 00
+    unique_id: heating_00
+    entity_id: binary_sensor.central_heating_active
+    state: "on"
+    type: time
+    start: "{{ today_at('00:00') }}"
+    end: "{{ today_at('01:00') }}"
+
+  - platform: history_stats
+    name: Heating 01
+    unique_id: heating_01
+    entity_id: binary_sensor.central_heating_active
+    state: "on"
+    type: time
+    start: "{{ today_at('01:00') }}"
+    end: "{{ today_at('02:00') }}"
+
+  - platform: history_stats
+    name: Heating 02
+    unique_id: heating_02
+    entity_id: binary_sensor.central_heating_active
+    state: "on"
+    type: time
+    start: "{{ today_at('02:00') }}"
+    end: "{{ today_at('03:00') }}"
+
+
+  - platform: history_stats
+    name: Heating 03
+    unique_id: heating_03
+    entity_id: binary_sensor.central_heating_active
+    state: "on"
+    type: time
+    start: "{{ today_at('03:00') }}"
+    end: "{{ today_at('04:00') }}"
+
+  - platform: history_stats
+    name: Heating 04
+    unique_id: heating_04
+    entity_id: binary_sensor.central_heating_active
+    state: "on"
+    type: time
+    start: "{{ today_at('04:00') }}"
+    end: "{{ today_at('05:00') }}"
+
+  - platform: history_stats
+    name: Heating 05
+    unique_id: heating_05
+    entity_id: binary_sensor.central_heating_active
+    state: "on"
+    type: time
+    start: "{{ today_at('05:00') }}"
+    end: "{{ today_at('06:00') }}"
+
+  - platform: history_stats
+    name: Heating 06
+    unique_id: heating_06
+    entity_id: binary_sensor.central_heating_active
+    state: "on"
+    type: time
+    start: "{{ today_at('06:00') }}"
+    end: "{{ today_at('07:00') }}"
+
+  - platform: history_stats
+    name: Heating 07
+    unique_id: heating_07
+    entity_id: binary_sensor.central_heating_active
+    state: "on"
+    type: time
+    start: "{{ today_at('07:00') }}"
+    end: "{{ today_at('08:00') }}"
+
+  - platform: history_stats
+    name: Heating 08
+    unique_id: heating_08
+    entity_id: binary_sensor.central_heating_active
+    state: "on"
+    type: time
+    start: "{{ today_at('08:00') }}"
+    end: "{{ today_at('09:00') }}"
+
+  - platform: history_stats
+    name: Heating 09
+    unique_id: heating_09
+    entity_id: binary_sensor.central_heating_active
+    state: "on"
+    type: time
+    start: "{{ today_at('09:00') }}"
+    end: "{{ today_at('10:00') }}"
+
+  - platform: history_stats
+    name: Heating 10
+    unique_id: heating_10
+    entity_id: binary_sensor.central_heating_active
+    state: "on"
+    type: time
+    start: "{{ today_at('10:00') }}"
+    end: "{{ today_at('11:00') }}"
+
+  - platform: history_stats
+    name: Heating 11
+    unique_id: heating_11
+    entity_id: binary_sensor.central_heating_active
+    state: "on"
+    type: time
+    start: "{{ today_at('11:00') }}"
+    end: "{{ today_at('12:00') }}"
+
+  - platform: history_stats
+    name: Heating 12
+    unique_id: heating_12
+    entity_id: binary_sensor.central_heating_active
+    state: "on"
+    type: time
+    start: "{{ today_at('12:00') }}"
+    end: "{{ today_at('13:00') }}"
+
+  - platform: history_stats
+    name: Heating 13
+    unique_id: heating_13
+    entity_id: binary_sensor.central_heating_active
+    state: "on"
+    type: time
+    start: "{{ today_at('13:00') }}"
+    end: "{{ today_at('14:00') }}"
+
+  - platform: history_stats
+    name: Heating 14
+    unique_id: heating_14
+    entity_id: binary_sensor.central_heating_active
+    state: "on"
+    type: time
+    start: "{{ today_at('14:00') }}"
+    end: "{{ today_at('15:00') }}"
+
+  - platform: history_stats
+    name: Heating 15
+    unique_id: heating_15
+    entity_id: binary_sensor.central_heating_active
+    state: "on"
+    type: time
+    start: "{{ today_at('15:00') }}"
+    end: "{{ today_at('16:00') }}"
+
+  - platform: history_stats
+    name: Heating 16
+    unique_id: heating_16
+    entity_id: binary_sensor.central_heating_active
+    state: "on"
+    type: time
+    start: "{{ today_at('16:00') }}"
+    end: "{{ today_at('17:00') }}"
+
+  - platform: history_stats
+    name: Heating 17
+    unique_id: heating_17
+    entity_id: binary_sensor.central_heating_active
+    state: "on"
+    type: time
+    start: "{{ today_at('17:00') }}"
+    end: "{{ today_at('18:00') }}"
+
+  - platform: history_stats
+    name: Heating 18
+    unique_id: heating_18
+    entity_id: binary_sensor.central_heating_active
+    state: "on"
+    type: time
+    start: "{{ today_at('18:00') }}"
+    end: "{{ today_at('19:00') }}"
+
+  - platform: history_stats
+    name: Heating 19
+    unique_id: heating_19
+    entity_id: binary_sensor.central_heating_active
+    state: "on"
+    type: time
+    start: "{{ today_at('19:00') }}"
+    end: "{{ today_at('20:00') }}"
+
+  - platform: history_stats
+    name: Heating 20
+    unique_id: heating_20
+    entity_id: binary_sensor.central_heating_active
+    state: "on"
+    type: time
+    start: "{{ today_at('20:00') }}"
+    end: "{{ today_at('21:00') }}"
+
+  - platform: history_stats
+    name: Heating 21
+    unique_id: heating_21
+    entity_id: binary_sensor.central_heating_active
+    state: "on"
+    type: time
+    start: "{{ today_at('21:00') }}"
+    end: "{{ today_at('22:00') }}"
+
+  - platform: history_stats
+    name: Heating 22
+    unique_id: heating_22
+    entity_id: binary_sensor.central_heating_active
+    state: "on"
+    type: time
+    start: "{{ today_at('22:00') }}"
+    end: "{{ today_at('23:00') }}"
+
+  - platform: history_stats
+    name: Heating 23
+    unique_id: heating_23
+    entity_id: binary_sensor.central_heating_active
+    state: "on"
+    type: time
+    start: "{{ today_at('23:00') }}"
+    end: "{{ now() if now().hour >= 23 else today_at('23:59:59') }}"
+
+
+  - platform: history_stats
+    name: Heating 6 Days Ago
+    unique_id: heating_6_days_ago
+    entity_id: binary_sensor.central_heating_active
+    state: "on"
+    type: time
+    start: "{{ today_at('00:00') - timedelta(days=6) }}"
+    end: "{{ today_at('00:00') - timedelta(days=5) }}"
+    state_class: total_increasing
+
+  - platform: history_stats
+    name: Heating 5 Days Ago
+    unique_id: heating_5_days_ago
+    entity_id: binary_sensor.central_heating_active
+    state: "on"
+    type: time
+    start: "{{ today_at('00:00') - timedelta(days=5) }}"
+    end: "{{ today_at('00:00') - timedelta(days=4) }}"
+    state_class: total_increasing
+
+  - platform: history_stats
+    name: Heating 4 Days Ago
+    unique_id: heating_4_days_ago
+    entity_id: binary_sensor.central_heating_active
+    state: "on"
+    type: time
+    start: "{{ today_at('00:00') - timedelta(days=4) }}"
+    end: "{{ today_at('00:00') - timedelta(days=3) }}"
+    state_class: total_increasing
+
+  - platform: history_stats
+    name: Heating 3 Days Ago
+    unique_id: heating_3_days_ago
+    entity_id: binary_sensor.central_heating_active
+    state: "on"
+    type: time
+    start: "{{ today_at('00:00') - timedelta(days=3) }}"
+    end: "{{ today_at('00:00') - timedelta(days=2) }}"
+    state_class: total_increasing
+
+  - platform: history_stats
+    name: Heating 2 Days Ago
+    unique_id: heating_2_days_ago
+    entity_id: binary_sensor.central_heating_active
+    state: "on"
+    type: time
+    start: "{{ today_at('00:00') - timedelta(days=2) }}"
+    end: "{{ today_at('00:00') - timedelta(days=1) }}"
+    state_class: total_increasing
+
+  - platform: history_stats
+    name: Heating Yesterday
+    unique_id: heating_yesterday
+    entity_id: binary_sensor.central_heating_active
+    state: "on"
+    type: time
+    start: "{{ today_at('00:00') - timedelta(days=1) }}"
+    end: "{{ today_at('00:00') }}"
+    state_class: total_increasing
+
+  - platform: history_stats
+    name: Heating Today
+    unique_id: heating_today
+    entity_id: binary_sensor.central_heating_active
+    state: "on"
+    type: time
+    start: "{{ today_at('00:00') }}"
+    end: "{{ now() }}"
+    state_class: total_increasing
+
+  - platform: history_stats
+    name: Central Heating Hours Today
+    unique_id: central_heating_hours_today
+    entity_id: binary_sensor.central_heating_active
+    state: "on"
+    type: time
+    start: "{{ today_at('00:00') }}"
+    end: "{{ now() }}"
+
+  - platform: history_stats
+    name: Ciaras Desk TRV Heating Today
+    unique_id: ciaras_desk_trv_heating_today
+    entity_id: binary_sensor.ciaras_desk_trv_heating_with_boiler
+    state: "on"
+    type: time
+    start: "{{ today_at('00:00') }}"
+    end: "{{ now() }}"	
+
+  - platform: history_stats
+    name: Kitchen table TRV Heating Today
+    unique_id: sensor.kitchen_table_trv_heating_today
+    entity_id: binary_sensor.kitchen_table_trv_heating_with_boiler
+    state: "on"
+    type: time
+    start: "{{ today_at('00:00') }}"
+    end: "{{ now() }}"
+
+  - platform: history_stats
+    name: Hall TRV Heating Today
+    unique_id: Hall_trv_heating_today
+    entity_id: binary_sensor.hall_trv_heating_with_boiler
+    state: "on"
+    type: time
+    start: "{{ today_at('00:00') }}"
+    end: "{{ now() }}"
+
+  - platform: history_stats
+    name: Front Room TRV Heating Today
+    unique_id: front_room_trv_heating_today
+    entity_id: binary_sensor.front_room_trv_heating_with_boiler
+    state: "on"
+    type: time
+    start: "{{ today_at('00:00') }}"
+    end: "{{ now() }}"
+
+  - platform: history_stats
+    name: Book shelf TRV Heating Today
+    unique_id: book_shelf_trv_heating_today
+    entity_id: binary_sensor.book_shelf_trv_heating_with_boiler
+    state: "on"
+    type: time
+    start: "{{ today_at('00:00') }}"
+    end: "{{ now() }}"
+
+  - platform: history_stats
+    name: Play room TRV Heating Today
+    unique_id: play_room_trv_heating_today
+    entity_id: binary_sensor.play_room_trv_heating_with_boiler
+    state: "on"
+    type: time
+    start: "{{ today_at('00:00') }}"
+    end: "{{ now() }}"
+
+  - platform: history_stats
+    name: Bedroom TRV Heating Today
+    unique_id: bedroom_trv_heating_today
+    entity_id: binary_sensor.Bedroom_trv_heating_with_boiler
+    state: "on"
+    type: time
+    start: "{{ today_at('00:00') }}"
+    end: "{{ now() }}"
+
+  - platform: history_stats
+    name: Kevins Room TRV Heating Today
+    unique_id: kevins_room_trv_heating_today
+    entity_id: binary_sensor.kevins_room_trv_heating_with_boiler
+    state: "on"
+    type: time
+    start: "{{ today_at('00:00') }}"
+    end: "{{ now() }}"
+
+  - platform: history_stats
+    name: Spare room TRV Heating Today
+    unique_id: spare_room_trv_heating_today
+    entity_id: binary_sensor.spare_room_trv_heating_with_boiler
+    state: "on"
+    type: time
+    start: "{{ today_at('00:00') }}"
+    end: "{{ now() }}"
+
+
+utility_meter:
+  esb_energy_by_tariff:
+    source: sensor.hall_esb_meter_p1_port_energy_consumed_tariffs_total_computed
+    cycle: monthly
+    tariffs:
+      - day
+      - night
+      - night_boost
+
+
+
+template: !include templates.yaml
+automation: !include automations.yaml
+script: !include scripts.yaml
+scene: !include scenes.yaml
+powercalc: !include powercalc.yaml
+
+homeassistant:
+  packages:
+    nest_trv_heating: !include nest_trv_heating.yaml

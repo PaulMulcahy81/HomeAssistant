@@ -1,0 +1,175 @@
+input_number:
+  nest_scheduled_temp:
+    name: Nest scheduled temp
+    min: 5
+    max: 30
+    step: 0.1
+    unit_of_measurement: "°C"
+  nest_last_set_temp:
+    name: Nest last set temp
+    min: 5
+    max: 30
+    step: 0.1
+    unit_of_measurement: "°C"
+
+input_boolean:
+  heating_period_started:
+    name: Heating period started
+
+timer:
+  heating_minimum:
+    name: Heating 30 minute run
+    duration: "00:30:00"
+    restore: true
+
+automation:
+  - id: nest_trv_heating_control
+    alias: "Heating: Nest and TRV control"
+    mode: queued
+    max: 20
+    triggers:
+      # The ONLY trigger that watches the Nest's target temperature
+      - trigger: state
+        entity_id: climate.living_room_family_room_nest
+        attribute: temperature
+        id: schedule
+      - trigger: state
+        entity_id: climate.living_room_family_room_nest
+        attribute: hvac_action
+        id: other
+      - trigger: state
+        entity_id:
+          - climate.living_room_ciaradesk_thermostat
+          - climate.front_room_sonoff_trvzb_thermostat
+          - climate.hall_sonoff_trvzb_thermostat
+          - climate.kevin_s_room_kevinsroom_thermostat
+          - climate.kitchen_kitchentable_thermostat
+          - climate.main_bedroom_mainbedroom_thermostat
+          - climate.playroom_playroom_thermostat
+          - climate.spare_room_spareroom_thermostat
+          - climate.kitchen_bookshelf_thermostat
+        attribute: current_temperature
+        id: other
+      - trigger: event
+        event_type: timer.finished
+        event_data:
+          entity_id: timer.heating_minimum
+        id: other
+      - trigger: time_pattern
+        minutes: "/5"
+        id: other
+
+    actions:
+      - variables:
+          nest: climate.living_room_family_room_nest
+          trvs:
+            - climate.living_room_ciaradesk_thermostat
+            - climate.front_room_sonoff_trvzb_thermostat
+            - climate.hall_sonoff_trvzb_thermostat
+            - climate.kevin_s_room_kevinsroom_thermostat
+            - climate.kitchen_kitchentable_thermostat
+            - climate.main_bedroom_mainbedroom_thermostat
+            - climate.playroom_playroom_thermostat
+            - climate.spare_room_spareroom_thermostat
+            - climate.kitchen_bookshelf_thermostat
+          parked_temp: 9      # Nest minimum, effectively "off"
+          comfort_min: 16
+          boost_above: 0.5    # degrees above the Nest schedule when extending; 0 = never go above it
+          margin: 0.3
+          trv_extra: 0        # TRV targets above (Nest schedule + this) are capped
+
+      # 1. A change we didn't make = schedule or you changed the Nest
+      - if:
+          - condition: template
+            value_template: >
+              {{ trigger.id == 'schedule'
+                 and trigger.to_state.attributes.temperature is number
+                 and (trigger.to_state.attributes.temperature
+                      - states('input_number.nest_last_set_temp') | float(0)) | abs > 0.3
+                 and (now() - states.input_number.nest_last_set_temp.last_changed).total_seconds() > 120 }}
+        then:
+          - action: input_number.set_value
+            target:
+              entity_id:
+                - input_number.nest_scheduled_temp
+                - input_number.nest_last_set_temp
+            data:
+              value: "{{ trigger.to_state.attributes.temperature }}"
+          - action: input_boolean.turn_off
+            target:
+              entity_id: input_boolean.heating_period_started
+          - action: timer.cancel
+            target:
+              entity_id: timer.heating_minimum
+
+      - condition: template
+        value_template: >
+          {{ is_state(nest, 'heat')
+             and state_attr(nest, 'temperature') is number
+             and state_attr(nest, 'current_temperature') is number }}
+
+      # 2. Start the 30 minutes the first time the Nest calls for heat
+      - if:
+          - condition: state
+            entity_id: input_boolean.heating_period_started
+            state: "off"
+          - condition: template
+            value_template: "{{ state_attr(nest, 'hvac_action') == 'heating' }}"
+        then:
+          - action: input_boolean.turn_on
+            target:
+              entity_id: input_boolean.heating_period_started
+          - action: timer.start
+            target:
+              entity_id: timer.heating_minimum
+
+      - condition: state
+        entity_id: input_boolean.heating_period_started
+        state: "on"
+
+      # 3. Work out what the Nest should be set to
+      - variables:
+          scheduled: "{{ states('input_number.nest_scheduled_temp') | float }}"
+          last_set: "{{ states('input_number.nest_last_set_temp') | float }}"
+          target: "{{ state_attr(nest, 'temperature') | float }}"
+          current: "{{ state_attr(nest, 'current_temperature') | float }}"
+          demand: >
+            {% set ns = namespace(cold=false) %}
+            {% for t in trvs %}
+              {% set now_t = state_attr(t, 'current_temperature') %}
+              {% set raw_t = state_attr(t, 'temperature') %}
+              {% set set_t = [raw_t, scheduled + trv_extra] | min if raw_t is number else none %}
+              {% if not is_state(t, 'off') and now_t is number and set_t is number
+                    and now_t < set_t - margin %}
+                {% set ns.cold = true %}
+              {% endif %}
+            {% endfor %}
+            {{ ns.cold }}
+      - variables:
+          desired: >
+            {% set base = [last_set, scheduled] | max %}
+            {% if demand and scheduled >= comfort_min %}
+              {% if current >= base - 0.5 %}
+                {{ scheduled + boost_above }}
+              {% else %}
+                {{ base }}
+              {% endif %}
+            {% elif demand or is_state('timer.heating_minimum', 'active') %}
+              {{ scheduled }}
+            {% else %}
+              {{ parked_temp }}
+            {% endif %}
+
+      # 4. Only talk to the Nest when something needs to change
+      - condition: template
+        value_template: "{{ (desired | float - target) | abs > 0.3 }}"
+      - action: input_number.set_value
+        target:
+          entity_id: input_number.nest_last_set_temp
+        data:
+          value: "{{ desired }}"
+      - action: climate.set_temperature
+        target:
+          entity_id: "{{ nest }}"
+        data:
+          temperature: "{{ desired }}"

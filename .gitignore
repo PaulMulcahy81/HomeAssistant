@@ -1,0 +1,27 @@
+# Home Assistant secrets
+secrets.yaml
+
+# Internal Home Assistant data
+.storage/
+
+# Database files
+*.db
+*.db-shm
+*.db-wal
+
+# Logs
+*.log
+
+# Backups
+backups/
+*.tar
+
+# Temporary files
+__pycache__/
+*.pyc
+
+# Text-to-speech cache
+tts/
+
+# Other generated data
+deps/

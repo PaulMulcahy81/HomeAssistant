@@ -1,0 +1,408 @@
+- id: '1788628019434'
+  alias: Heat Attic
+  description: ''
+  triggers:
+  - trigger: temperature.crossed_threshold
+    target:
+      entity_id: sensor.attic_sonoff_thermostat_temperature
+    options:
+      behavior: each
+      for: 00:00:00
+      threshold:
+        type: below
+        value:
+          active_choice: number
+          number: 19
+          unit_of_measurement: °C
+  conditions:
+  - condition: time
+    after: 08:00:00
+    before: 02:00:00
+    weekday:
+    - sat
+    - sun
+  - condition: time
+    after: 08:00:00
+    before: '23:00:00'
+    weekday:
+    - mon
+    - tue
+    - wed
+    - thu
+    - fri
+  actions:
+  - action: switch.turn_on
+    metadata: {}
+    target:
+      device_id: c3f72e4bc1fedb8dae4101f4892a5c06
+    data: {}
+  - action: switch.turn_on
+    metadata: {}
+    target:
+      device_id: 99be4ffaee0493856cee66d61677cb93
+    data: {}
+  mode: single
+- id: '1788628108074'
+  alias: Turn off attic heat
+  description: ''
+  triggers:
+  - trigger: temperature.changed
+    target:
+      entity_id: sensor.attic_sonoff_thermostat_temperature
+    options:
+      threshold:
+        type: above
+        value:
+          active_choice: number
+          number: 21
+          unit_of_measurement: °C
+  conditions: []
+  actions:
+  - action: switch.turn_off
+    metadata: {}
+    target:
+      device_id: c3f72e4bc1fedb8dae4101f4892a5c06
+    data: {}
+  - action: switch.turn_off
+    metadata: {}
+    target:
+      device_id: 99be4ffaee0493856cee66d61677cb93
+    data: {}
+  mode: single
+- id: '1791050541890'
+  alias: Downstairs Heat
+  description: ''
+  triggers:
+  - trigger: temperature.changed
+    target:
+      device_id: 5abe38795b07e5d99cdf382c56fe4813
+    options:
+      threshold:
+        type: below
+        value:
+          active_choice: number
+          number: 18
+          unit_of_measurement: °C
+  - trigger: temperature.changed
+    target:
+      device_id: 6400f758ef22e4c2b8c2407c37f9fedc
+    options:
+      threshold:
+        type: below
+        value:
+          active_choice: number
+          number: 18
+          unit_of_measurement: °C
+  - trigger: temperature.changed
+    target:
+      device_id: 69344d1e36543d581dd3aae45ce572e4
+    options:
+      threshold:
+        type: below
+        value:
+          active_choice: number
+          number: 18
+          unit_of_measurement: °C
+  - trigger: temperature.changed
+    target:
+      device_id: 568fd700b3e24c44da13a3b9251636e0
+    options:
+      threshold:
+        type: below
+        value:
+          active_choice: number
+          number: 19
+          unit_of_measurement: °C
+  - trigger: temperature.changed
+    target:
+      device_id: 06f6a647aabdc2946a3cde1b08321588
+    options:
+      threshold:
+        type: below
+        value:
+          active_choice: number
+          number: 18
+          unit_of_measurement: °C
+  - trigger: temperature.changed
+    target:
+      entity_id: climate.kitchen_kitchentable_thermostat
+    options:
+      threshold:
+        type: below
+        value:
+          active_choice: number
+          number: 18
+          unit_of_measurement: °C
+  conditions:
+  - condition: time
+    after: 07:00:00
+    before: '23:00:00'
+    weekday:
+    - mon
+    - tue
+    - wed
+    - thu
+    - sun
+  - condition: time
+    after: 07:00:00
+    before: 02:00:00
+    weekday:
+    - fri
+    - sat
+  actions:
+  - action: climate.set_temperature
+    metadata: {}
+    target:
+      entity_id: climate.living_room_family_room
+    data:
+      temperature: 19
+  mode: single
+- id: '1791050924556'
+  alias: Upstairs Heat
+  description: ''
+  triggers:
+  - trigger: temperature.changed
+    target:
+      device_id: a04b7e4fb11c26adcc2fb7a1059d3e95
+    options:
+      threshold:
+        type: below
+        value:
+          active_choice: number
+          number: 18
+          unit_of_measurement: °C
+  - trigger: temperature.changed
+    target:
+      device_id: efa37b9036af6e3f2fbdb5cf63bdae00
+    options:
+      threshold:
+        type: below
+        value:
+          active_choice: number
+          number: 18
+          unit_of_measurement: °C
+  - trigger: temperature.changed
+    target:
+      device_id: dfc99ffd078782ad8f5171f1ba342c88
+    options:
+      threshold:
+        type: below
+        value:
+          active_choice: number
+          number: 18
+          unit_of_measurement: °C
+  conditions:
+  - condition: time
+    after: '20:00:00'
+    before: '23:00:00'
+    weekday:
+    - sun
+    - mon
+    - tue
+    - wed
+    - thu
+  - condition: time
+    after: '21:00:00'
+    before: 02:00:00
+    weekday:
+    - fri
+    - sat
+  actions:
+  - action: climate.set_temperature
+    metadata: {}
+    target:
+      entity_id: climate.living_room_family_room
+    data:
+      temperature: 19
+  mode: single
+- id: '1791849079858'
+  alias: Upstairs Heat off
+  description: ''
+  triggers:
+  - trigger: temperature.changed
+    target:
+      device_id: a04b7e4fb11c26adcc2fb7a1059d3e95
+    options:
+      threshold:
+        type: above
+        value:
+          active_choice: number
+          number: 18
+          unit_of_measurement: °C
+  - trigger: temperature.changed
+    target:
+      device_id: efa37b9036af6e3f2fbdb5cf63bdae00
+    options:
+      threshold:
+        type: above
+        value:
+          active_choice: number
+          number: 18
+          unit_of_measurement: °C
+  - trigger: temperature.changed
+    target:
+      device_id: dfc99ffd078782ad8f5171f1ba342c88
+    options:
+      threshold:
+        type: above
+        value:
+          active_choice: number
+          number: 18
+          unit_of_measurement: °C
+  conditions: []
+  actions:
+  - action: climate.turn_off
+    metadata: {}
+    target:
+      entity_id: climate.living_room_family_room
+    data: {}
+  mode: single
+- id: '1791849305132'
+  alias: Downstairs Heat off
+  description: ''
+  triggers:
+  - trigger: temperature.changed
+    target:
+      device_id: 5abe38795b07e5d99cdf382c56fe4813
+    options:
+      threshold:
+        type: above
+        value:
+          active_choice: number
+          number: 19
+          unit_of_measurement: °C
+  - trigger: temperature.changed
+    target:
+      device_id: 6400f758ef22e4c2b8c2407c37f9fedc
+    options:
+      threshold:
+        type: above
+        value:
+          active_choice: number
+          number: 19
+          unit_of_measurement: °C
+  - trigger: temperature.changed
+    target:
+      device_id: 69344d1e36543d581dd3aae45ce572e4
+    options:
+      threshold:
+        type: above
+        value:
+          active_choice: number
+          number: 18
+          unit_of_measurement: °C
+  - trigger: temperature.changed
+    target:
+      device_id:
+      - d02f973c81a55b32932c1d4a8f7cf638
+    options:
+      threshold:
+        type: above
+        value:
+          active_choice: number
+          number: 19.5
+          unit_of_measurement: °C
+  - trigger: temperature.changed
+    target:
+      device_id: 06f6a647aabdc2946a3cde1b08321588
+    options:
+      threshold:
+        type: above
+        value:
+          active_choice: number
+          number: 19
+          unit_of_measurement: °C
+  - trigger: temperature.changed
+    target:
+      device_id: 568fd700b3e24c44da13a3b9251636e0
+    options:
+      threshold:
+        type: above
+        value:
+          active_choice: number
+          number: 20
+          unit_of_measurement: °C
+  conditions: []
+  actions:
+  - action: climate.set_temperature
+    metadata: {}
+    target:
+      entity_id: climate.living_room_family_room
+    data:
+      temperature: 18
+  mode: single
+- id: '1797460384180'
+  alias: ESB Night Boost Tariff Switching
+  description: Automatically allocate electricity to the correct ESB tariff
+  triggers:
+  - at: 02:00:00
+    id: night_boost
+    trigger: time
+  - at: 04:00:00
+    id: night
+    trigger: time
+  - at: 08:00:00
+    id: day
+    trigger: time
+  - at: '23:00:00'
+    id: night
+    trigger: time
+  - event: start
+    id: startup
+    trigger: homeassistant
+  actions:
+  - choose:
+    - conditions:
+      - condition: template
+        value_template: "{{ trigger.id == 'night_boost' or\n   (trigger.id == 'startup'
+          and\n   '02:00' <= now().strftime('%H:%M') < '04:00') }}\n"
+      sequence:
+      - target:
+          entity_id: select.esb_energy_by_tariff
+        data:
+          option: night_boost
+        action: select.select_option
+    - conditions:
+      - condition: template
+        value_template: "{{ trigger.id == 'day' or\n   (trigger.id == 'startup' and\n
+          \  '08:00' <= now().strftime('%H:%M') < '23:00') }}\n"
+      sequence:
+      - target:
+          entity_id: select.esb_energy_by_tariff
+        data:
+          option: day
+        action: select.select_option
+    default:
+    - target:
+        entity_id: select.esb_energy_by_tariff
+      data:
+        option: night
+      action: select.select_option
+  mode: single
+- id: '1797462728828'
+  alias: ESB Tariff Switching
+  description: Switch ESB daily and monthly tariff meters
+  triggers:
+  - at: 02:00:00
+    trigger: time
+  - at: 04:00:00
+    trigger: time
+  - at: 08:00:00
+    trigger: time
+  - at: '23:00:00'
+    trigger: time
+  - event: start
+    trigger: homeassistant
+  actions:
+  - variables:
+      current_tariff: "{% set t = now().strftime('%H:%M') %} {% if '02:00' <= t <
+        '04:00' %}\n  night_boost\n{% elif '08:00' <= t < '23:00' %}\n  day\n{% else
+        %}\n  night\n{% endif %}\n"
+  - target:
+      entity_id:
+      - select.hall_esb_energy
+      - select.esb_energy_daily
+    data:
+      option: '{{ current_tariff | trim }}'
+    action: select.select_option
+  mode: single

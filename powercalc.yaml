@@ -1,0 +1,39 @@
+sensors:
+  - entity_id: sensor.kitchen_oven_state
+    name: Whirlpool Oven Estimated
+    fixed:
+      power: 1000
+      states_power:
+        preheating: 3000
+        cooking: 1000
+    standby_power: 2
+
+  - entity_id: sensor.kitchen_microwave_microwave_state
+    name: Kitchen Microwave
+    standby_power: 2
+    create_energy_sensor: true
+    fixed:
+      power: 0
+      states_power:
+        Running: 1800
+        Setting: 5
+        Paused: 5
+        Idle: 2
+        Sense: 5
+        "Wait Add Food": 5
+        "Wait Turn Food": 5
+        "Wait Stir Food": 5
+
+  - entity_id: sensor.kitchen_dishwasher_operation_state
+    name: Siemens Dishwasher
+    fixed:
+      power: 1
+      states_power:
+        run: 500
+        pause: 2
+        ready: 1
+        inactive: 1
+        delayedstart: 1
+        finished: 1
+        actionrequired: 1
+        aborting: 1

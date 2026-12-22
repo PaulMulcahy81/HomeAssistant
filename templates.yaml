@@ -1,0 +1,335 @@
+- sensor:
+    - name: "Immersion Power"
+      unique_id: immersion_power
+      unit_of_measurement: "W"
+      device_class: power
+      state_class: measurement
+      state: >
+        {% if is_state('switch.spare_room_immersion_switch_switch_1', 'on') %}
+          {{ states('input_number.immersion_calibrated_power') | float(0) }}
+        {% else %}
+          0
+        {% endif %}
+
+    - name: "Immersion Measured Power"
+      unique_id: immersion_measured_power
+      unit_of_measurement: "W"
+      device_class: power
+      state_class: measurement
+      state: >
+        {{ states('input_number.immersion_calibrated_power') | float(0) }}
+
+    - name: "Dishwasher Power"
+      unique_id: dishwasher_power
+      unit_of_measurement: "W"
+      device_class: power
+      state_class: measurement
+      state: >
+        {% if is_state('switch.kitchen_dishwasher_power', 'on') %}
+          {{ states('input_number.dishwasher_calibrated_power') | float(0) }}
+        {% else %}
+          0
+        {% endif %}
+
+    - name: "Outdoor Temperature"
+      unique_id: nspanel_outdoor_temperature
+      state: "{{ state_attr('weather.forecast_home', 'temperature') }}"
+      unit_of_measurement: "°C"
+      device_class: temperature
+      state_class: measurement
+
+    - name: "Outdoor Humidity"
+      unique_id: nspanel_outdoor_humidity
+      state: "{{ state_attr('weather.forecast_home', 'humidity') }}"
+      unit_of_measurement: "%"
+      device_class: humidity
+      state_class: measurement
+
+    - name: "Outdoor Wind Speed"
+      unique_id: nspanel_outdoor_wind_speed
+      state: "{{ state_attr('weather.forecast_home', 'wind_speed') }}"
+      unit_of_measurement: "km/h"
+      state_class: measurement
+
+    - name: "Outdoor Pressure"
+      unique_id: nspanel_outdoor_pressure
+      state: "{{ state_attr('weather.forecast_home', 'pressure') }}"
+      unit_of_measurement: "mbar"
+      state_class: measurement
+
+    - name: "Outdoor Cloud Coverage"
+      unique_id: nspanel_outdoor_cloud_coverage
+      state: "{{ state_attr('weather.forecast_home', 'cloud_coverage') }}"
+      unit_of_measurement: "%"
+      state_class: measurement
+
+    - name: "Outdoor UV Index"
+      unique_id: nspanel_outdoor_uv_index
+      state: "{{ state_attr('weather.forecast_home', 'uv_index') }}"
+      state_class: measurement
+
+    - name: "ESB Cost Today"
+      unique_id: esb_cost_today
+      unit_of_measurement: "€"
+      device_class: monetary
+      state: >
+        {{
+          (
+            states('sensor.esb_nightboost_daily') | float(0) * 0.1056 +
+            states('sensor.esb_day_daily') | float(0) * 0.3650 +
+            states('sensor.esb_night_daily') | float(0) * 0.1800
+          ) | round(2)
+        }}
+
+    - name: "ESB Cost This Month"
+      unique_id: esb_cost_this_month
+      unit_of_measurement: "€"
+      device_class: monetary
+      state: >
+        {{
+          (
+            states('sensor.esb_nightboost_monthly') | float(0) * 0.1056 +
+            states('sensor.esb_day_monthly') | float(0) * 0.3650 +
+            states('sensor.esb_night_monthly') | float(0) * 0.1800
+          ) | round(2)
+        }}
+
+    - name: "ESB Consumption Today"
+      unique_id: esb_consumption_today
+      unit_of_measurement: "kWh"
+      device_class: energy
+      state_class: measurement
+      state: >
+        {{
+          (
+            states('sensor.esb_nightboost_daily') | float(0) +
+            states('sensor.esb_day_daily') | float(0) +
+            states('sensor.esb_night_daily') | float(0)
+          ) | round(2)
+        }}
+
+
+    - name: "ESB Export Credit Today"
+      unique_id: esb_export_credit_today
+      unit_of_measurement: "€"
+      device_class: monetary
+      state: >
+        {{ (states('sensor.esb_export_daily') | float(0) * 0.195) | round(2) }}
+
+    - name: "ESB Export Credit This Month"
+      unique_id: esb_export_credit_monthly
+      unit_of_measurement: "€"
+      device_class: monetary
+      state: >
+        {{ (states('sensor.esb_export_monthly') | float(0) * 0.195) | round(2) }}
+
+    - name: "ESB Net Cost Today"
+      unique_id: esb_net_cost_today
+      unit_of_measurement: "€"
+      device_class: monetary
+      state: >
+        {{
+          (
+            states('sensor.esb_cost_today') | float(0) -
+            states('sensor.esb_export_credit_today') | float(0)
+          ) | round(2)
+        }}
+
+    - name: "ESB Net Cost This Month"
+      unique_id: esb_net_cost_monthly
+      unit_of_measurement: "€"
+      device_class: monetary
+      state: >
+        {{
+          (
+            states('sensor.esb_cost_this_month') | float(0) -
+            states('sensor.esb_export_credit_this_month') | float(0)
+          ) | round(2)
+        }}
+
+
+    - name: "ESB Night Boost Cost Today"
+      unique_id: esb_nightboost_cost_today
+      unit_of_measurement: "€"
+      device_class: monetary
+      state: >
+        {{ (states('sensor.esb_nightboost_daily') | float(0) * 0.1056) | round(2) }}
+
+    - name: "ESB Day Cost Today"
+      unique_id: esb_day_cost_today
+      unit_of_measurement: "€"
+      device_class: monetary
+      state: >
+        {{ (states('sensor.esb_day_daily') | float(0) * 0.3650) | round(2) }}
+
+    - name: "ESB Night Cost Today"
+      unique_id: esb_night_cost_today
+      unit_of_measurement: "€"
+      device_class: monetary
+      state: >
+        {{ (states('sensor.esb_night_daily') | float(0) * 0.1800) | round(2) }}
+
+
+
+- binary_sensor:
+    - name: "Central Heating Active"
+      unique_id: central_heating_active
+      device_class: heat
+      state: >
+        {{ state_attr('climate.living_room_family_room_nest', 'hvac_action') == 'heating' }}
+
+    - name: "Ciara's Desk TRV Heating With Boiler"
+      unique_id: ciaras_desk_trv_heating_with_boiler
+      default_entity_id: binary_sensor.ciaras_desk_trv_heating_with_boiler
+      device_class: heat
+      state: >
+        {% set current = state_attr(
+          'climate.living_room_ciaradesk_thermostat',
+          'current_temperature'
+        ) | float(99) %}
+        {% set target = state_attr(
+          'climate.living_room_ciaradesk_thermostat',
+          'temperature'
+        ) | float(0) %}
+        {{
+          is_state('binary_sensor.central_heating_active', 'on')
+          and current < (target - 0.3)
+        }}
+
+    - name: "Kitchen table TRV Heating With Boiler"
+      default_entity_id: binary_sensor.kitchen_table_trv_heating_with_boiler
+      unique_id: kitchen_table_trv_heating_with_boiler
+      device_class: heat
+      state: >
+      state: >
+        {% set current = state_attr(
+          'climate.kitchen_kitchentable_thermostat',
+          'current_temperature'
+        ) | float(99) %}
+        {% set target = state_attr(
+          'climate.kitchen_kitchentable_thermostat',
+          'temperature'
+        ) | float(0) %}
+        {{
+          is_state('binary_sensor.central_heating_active', 'on')
+          and current < (target - 0.3)
+        }}
+
+    - name: "Hall TRV Heating With Boiler"
+      unique_id: hall_trv_heating_with_boiler
+      device_class: heat
+      state: >
+        {% set current = state_attr(
+          'climate.hall_sonoff_trvzb_thermostat',
+          'current_temperature'
+        ) | float(99) %}
+        {% set target = state_attr(
+          'climate.hall_sonoff_trvzb_thermostat',
+          'temperature'
+        ) | float(0) %}
+        {{
+          is_state('binary_sensor.central_heating_active', 'on')
+          and current < (target - 0.3)
+        }}
+
+    - name: "Front room TRV Heating With Boiler"
+      unique_id: front_room_trv_heating_with_boiler
+      device_class: heat
+      state: >
+        {% set current = state_attr(
+          'climate.front_room_sonoff_trvzb_thermostat',
+          'current_temperature'
+        ) | float(99) %}
+        {% set target = state_attr(
+          'climate.front_room_sonoff_trvzb_thermostat',
+          'temperature'
+        ) | float(0) %}
+        {{
+          is_state('binary_sensor.central_heating_active', 'on')
+          and current < (target - 0.3)
+        }}
+
+    - name: "Book shelf TRV Heating With Boiler"
+      unique_id: book_shelf_trv_heating_with_boiler
+      device_class: heat
+      state: >
+        {% set current = state_attr(
+          'climate.kitchen_bookshelf_thermostat',
+          'current_temperature'
+        ) | float(99) %}
+        {% set target = state_attr(
+          'climate.kitchen_bookshelf_thermostat',
+          'temperature'
+        ) | float(0) %}
+        {{
+          is_state('binary_sensor.central_heating_active', 'on')
+          and current < (target - 0.3)
+        }}  
+
+    - name: "Play room TRV Heating With Boiler"
+      unique_id: play_room_trv_heating_with_boiler
+      device_class: heat
+      state: >
+        {% set current = state_attr(
+          'climate.playroom_thermostat',
+          'current_temperature'
+        ) | float(99) %}
+        {% set target = state_attr(
+          'climate.playroom_thermostat',
+          'temperature'
+        ) | float(0) %}
+        {{
+          is_state('binary_sensor.central_heating_active', 'on')
+          and current < (target - 0.3)
+        }}
+
+    - name: "Bedroom TRV Heating With Boiler"
+      unique_id: bedroom_trv_heating_with_boiler
+      device_class: heat
+      state: >
+        {% set current = state_attr(
+          'climate.main_bedroom_mainbedroom_thermostat',
+          'current_temperature'
+        ) | float(99) %}
+        {% set target = state_attr(
+          'climate.main_bedroom_mainbedroom_thermostat',
+          'temperature'
+        ) | float(0) %}
+        {{
+          is_state('binary_sensor.central_heating_active', 'on')
+          and current < (target - 0.3)
+        }}
+
+    - name: "Kevins room TRV Heating With Boiler"
+      unique_id: kevins_room_trv_heating_with_boiler
+      device_class: heat
+      state: >
+        {% set current = state_attr(
+          'climate.kevin_s_room_kevinsroom_thermostat',
+          'current_temperature'
+        ) | float(99) %}
+        {% set target = state_attr(
+          'climate.kevin_s_room_kevinsroom_thermostat',
+          'temperature'
+        ) | float(0) %}
+        {{
+          is_state('binary_sensor.central_heating_active', 'on')
+          and current < (target - 0.3)
+        }}
+
+    - name: "Spare room TRV Heating With Boiler"
+      unique_id: spare_room_trv_heating_with_boiler
+      device_class: heat
+      state: >
+        {% set current = state_attr(
+          'climate.spare_room_spareroom_thermostat',
+          'current_temperature'
+        ) | float(99) %}
+        {% set target = state_attr(
+          'climate.spare_room_spareroom_thermostat',
+          'temperature'
+        ) | float(0) %}
+        {{
+          is_state('binary_sensor.central_heating_active', 'on')
+          and current < (target - 0.3)
+        }}
